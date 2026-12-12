@@ -2,7 +2,6 @@ package dev.anvilcraft.rg.server.commands;
 
 import net.minecraft.server.players.NameAndId;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -11,10 +10,13 @@ import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.FilesUtil;
 import dev.anvilcraft.rg.tools.ModCommands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.UserBanList;
@@ -31,11 +33,11 @@ public class BlistCommand {
     public static void register(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             ModCommands.root(dispatcher, "blist")
-                .requires(stack -> RGValidator.CommandRuleValidator.hasPermission(() -> ServerPlusPlusServerRules.commandBlist, stack) && WlistCommand.hasPermission(PERMISSION, stack))
+                .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandBlist))
                 .executes(BlistCommand::list)
                 .then(
                     Commands.literal("permission")
-                        .requires(stack -> Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(stack))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(
                             Commands.literal("add")
                                 .then(
@@ -57,7 +59,7 @@ public class BlistCommand {
                             Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(BlistCommand::add)
                                 .then(
-                                    Commands.argument("reson", StringArgumentType.greedyString())
+                                    Commands.argument("reson", StringArgument.greedyString())
                                         .executes(BlistCommand::add)
                                 )
                         )
@@ -66,7 +68,7 @@ public class BlistCommand {
                     Commands.literal("remove")
                         .then(
                             Commands.argument("targets", GameProfileArgument.gameProfile())
-                                .suggests((commandContext, suggestionsBuilder) -> SharedSuggestionProvider.suggest(commandContext.getSource().getServer().getPlayerList().getBans().getUserList(), suggestionsBuilder))
+                                .suggests(SuggestionProviders.serverOnly((server, commandContext, suggestionsBuilder) -> SuggestionContext.suggest(server.getPlayerList().getBans().getUserList(), suggestionsBuilder)))
                                 .executes(BlistCommand::remove)
                         )
                 )
@@ -74,12 +76,17 @@ public class BlistCommand {
     }
 
     public static int add(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        PERMISSION.init(context);
+        if (!WlistCommand.hasPermission(PERMISSION, context.getSource())) {
+            context.getSource().sendFailure(Component.translatable("commands.unknown.command"));
+            return 0;
+        }
         CommandSourceStack source = context.getSource();
         UserBanList userBanList = source.getServer().getPlayerList().getBans();
         int i = 0;
         Component component = null;
         try {
-            component = Component.literal(StringArgumentType.getString(context, "reson"));
+            component = Component.literal(StringArgument.getString(context, "reson"));
         } catch (IllegalArgumentException ignored) {
         }
         for (NameAndId gameProfile : GameProfileArgument.getGameProfiles(context, "targets")) {
@@ -103,6 +110,11 @@ public class BlistCommand {
     }
 
     public static int remove(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        PERMISSION.init(context);
+        if (!WlistCommand.hasPermission(PERMISSION, context.getSource())) {
+            context.getSource().sendFailure(Component.translatable("commands.unknown.command"));
+            return 0;
+        }
         CommandSourceStack source = context.getSource();
         UserBanList userBanList = source.getServer().getPlayerList().getBans();
         int i = 0;
@@ -121,6 +133,11 @@ public class BlistCommand {
     }
 
     public static int list(@NotNull CommandContext<CommandSourceStack> context) {
+        PERMISSION.init(context);
+        if (!WlistCommand.hasPermission(PERMISSION, context.getSource())) {
+            context.getSource().sendFailure(Component.translatable("commands.unknown.command"));
+            return 0;
+        }
         CommandSourceStack source = context.getSource();
         Collection<UserBanListEntry> collection = source.getServer().getPlayerList().getBans().getEntries();
         if (collection.isEmpty()) {

@@ -10,10 +10,12 @@ import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.FilesUtil;
 import dev.anvilcraft.rg.tools.ModCommands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
@@ -31,11 +33,11 @@ public class WlistCommand {
     public static void register(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             ModCommands.root(dispatcher, "wlist")
-                .requires(stack -> RGValidator.CommandRuleValidator.hasPermission(() -> ServerPlusPlusServerRules.commandWlist, stack) && WlistCommand.hasPermission(PERMISSION, stack))
+                .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandWlist))
                 .executes(WlistCommand::list)
                 .then(
                     Commands.literal("permission")
-                        .requires(stack -> Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(stack))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(
                             Commands.literal("add")
                                 .then(
@@ -55,16 +57,16 @@ public class WlistCommand {
                     Commands.literal("add")
                         .then(
                             Commands.argument("targets", GameProfileArgument.gameProfile())
-                                .suggests((commandContext, suggestionsBuilder) -> {
-                                    PlayerList playerList = commandContext.getSource().getServer().getPlayerList();
-                                    return SharedSuggestionProvider.suggest(
+                                .suggests(SuggestionProviders.serverOnly((server, commandContext, suggestionsBuilder) -> {
+                                    PlayerList playerList = server.getPlayerList();
+                                    return SuggestionContext.suggest(
                                         playerList.getPlayers()
                                             .stream()
                                             .filter((serverPlayer) -> !playerList.getWhiteList().isWhiteListed(new NameAndId(serverPlayer.getGameProfile())))
                                             .map((serverPlayer) -> new NameAndId(serverPlayer.getGameProfile()).name()),
                                         suggestionsBuilder
                                     );
-                                })
+                                }))
                                 .executes(WlistCommand::add)
                         )
                 )
@@ -72,7 +74,7 @@ public class WlistCommand {
                     Commands.literal("remove")
                         .then(
                             Commands.argument("targets", GameProfileArgument.gameProfile())
-                                .suggests((commandContext, suggestionsBuilder) -> SharedSuggestionProvider.suggest(commandContext.getSource().getServer().getPlayerList().getWhiteListNames(), suggestionsBuilder))
+                                .suggests(SuggestionProviders.serverOnly((server, commandContext, suggestionsBuilder) -> SuggestionContext.suggest(server.getPlayerList().getWhiteListNames(), suggestionsBuilder)))
                                 .executes(WlistCommand::remove)
                         )
                 )
@@ -80,6 +82,11 @@ public class WlistCommand {
     }
 
     public static int add(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        PERMISSION.init(context);
+        if (!WlistCommand.hasPermission(PERMISSION, context.getSource())) {
+            context.getSource().sendFailure(Component.translatable("commands.unknown.command"));
+            return 0;
+        }
         CommandSourceStack source = context.getSource();
         UserWhiteList userWhiteList = source.getServer().getPlayerList().getWhiteList();
         int i = 0;
@@ -96,6 +103,11 @@ public class WlistCommand {
     }
 
     public static int remove(@NotNull CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        PERMISSION.init(context);
+        if (!WlistCommand.hasPermission(PERMISSION, context.getSource())) {
+            context.getSource().sendFailure(Component.translatable("commands.unknown.command"));
+            return 0;
+        }
         CommandSourceStack source = context.getSource();
         UserWhiteList userWhiteList = source.getServer().getPlayerList().getWhiteList();
         int i = 0;
@@ -116,6 +128,11 @@ public class WlistCommand {
     }
 
     public static int list(@NotNull CommandContext<CommandSourceStack> context) {
+        PERMISSION.init(context);
+        if (!WlistCommand.hasPermission(PERMISSION, context.getSource())) {
+            context.getSource().sendFailure(Component.translatable("commands.unknown.command"));
+            return 0;
+        }
         CommandSourceStack source = context.getSource();
         String[] strings = source.getServer().getPlayerList().getWhiteListNames();
         if (strings.length == 0) {
@@ -127,7 +144,7 @@ public class WlistCommand {
     }
 
     public static boolean hasPermission(FilesUtil.MapFile<String, Boolean> permission, @NotNull CommandSourceStack stack) {
-        if (Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(stack)) return true;
+        if (CommandPermissionLevels.LEVEL_GAMEMASTERS.check(stack.permissions())) return true;
         if (stack.isPlayer()) {
             ServerPlayer player = stack.getPlayer();
             if (player == null) return false;
