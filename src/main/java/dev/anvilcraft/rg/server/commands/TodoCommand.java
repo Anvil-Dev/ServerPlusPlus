@@ -1,10 +1,6 @@
 package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.LongArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
@@ -17,12 +13,18 @@ import dev.anvilcraft.rg.tools.ModCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.LongArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -33,20 +35,20 @@ public class TodoCommand {
     public static void register(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             ModCommands.root(dispatcher, "todo")
-                .requires(stack -> RGValidator.CommandRuleValidator.hasPermission(() -> ServerPlusPlusServerRules.commandTodo, stack))
+                .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandTodo))
                 .executes(TodoCommand::list)
                 .then(
                     Commands.literal("add")
                         .then(
-                            Commands.argument("desc", StringArgumentType.greedyString())
+                            Commands.argument("desc", StringArgument.greedyString())
                                 .executes(TodoCommand::add)
                         )
                 )
                 .then(
                     Commands.literal("remove")
                         .then(
-                            Commands.argument("id", LongArgumentType.longArg())
-                                .suggests(TodoCommand::suggestId)
+                            Commands.argument("id", LongArgument.longArg())
+                                .suggests(SuggestionProviders.serverOnly(TodoCommand::suggestId))
                                 .executes(TodoCommand::remove)
                         )
                 )
@@ -54,18 +56,18 @@ public class TodoCommand {
                     Commands.literal("list")
                         .executes(TodoCommand::list)
                         .then(
-                            Commands.argument("page", IntegerArgumentType.integer(1))
+                            Commands.argument("page", IntegerArgument.integer(1))
                                 .executes(TodoCommand::list)
                         )
                 )
                 .then(
                     Commands.literal("success")
                         .then(
-                            Commands.argument("id", LongArgumentType.longArg())
-                                .suggests(TodoCommand::suggestId)
+                            Commands.argument("id", LongArgument.longArg())
+                                .suggests(SuggestionProviders.serverOnly(TodoCommand::suggestId))
                                 .executes(TodoCommand::success)
                                 .then(
-                                    Commands.argument("success", BoolArgumentType.bool())
+                                    Commands.argument("success", BooleanArgument.bool())
                                         .executes(TodoCommand::success)
                                 )
                         )
@@ -74,10 +76,11 @@ public class TodoCommand {
     }
 
     private static @NotNull CompletableFuture<Suggestions> suggestId(
-        final CommandContext<CommandSourceStack> context,
+        final MinecraftServer server,
+        final CommandContext<? extends SuggestionContext> context,
         final SuggestionsBuilder builder
     ) {
-        return SharedSuggestionProvider.suggest(TODO.map.keySet().stream().map(Object::toString), builder);
+        return SuggestionContext.suggest(TODO.map.keySet().stream().map(Object::toString), builder);
     }
 
 
@@ -85,7 +88,7 @@ public class TodoCommand {
         TODO.init(context);
         CommandSourceStack source = context.getSource();
         long id = IdGenerator.nextId();
-        String desc = StringArgumentType.getString(context, "desc");
+        String desc = StringArgument.getString(context, "desc");
         TODO.map.put(id, new Todo(id, desc, false));
         TODO.save();
         source.sendSuccess(() -> TranslationUtil.trans("command_todo.message.added", desc), false);
@@ -94,7 +97,7 @@ public class TodoCommand {
 
     public static int remove(CommandContext<CommandSourceStack> context) {
         TODO.init(context);
-        Long id = LongArgumentType.getLong(context, "id");
+        Long id = LongArgument.getLong(context, "id");
         Todo todo = TODO.map.remove(id);
         if (todo == null) {
             context.getSource().sendFailure(TranslationUtil.trans("command_todo.message.no_such_id", id));
@@ -107,10 +110,10 @@ public class TodoCommand {
 
     public static int success(CommandContext<CommandSourceStack> context) {
         TODO.init(context);
-        Long id = LongArgumentType.getLong(context, "id");
+        Long id = LongArgument.getLong(context, "id");
         boolean success;
         try {
-            success = BoolArgumentType.getBool(context, "success");
+            success = BooleanArgument.getBool(context, "success");
         } catch (IllegalArgumentException ignored) {
             success = true;
         }
@@ -134,7 +137,7 @@ public class TodoCommand {
         TODO.init(context);
         int page;
         try {
-            page = IntegerArgumentType.getInteger(context, "page");
+            page = IntegerArgument.getInteger(context, "page");
         } catch (IllegalArgumentException ignored) {
             page = 1;
         }

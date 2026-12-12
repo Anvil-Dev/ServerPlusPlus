@@ -18,7 +18,7 @@ public class WhereisCommand {
     public static void register(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             ModCommands.root(dispatcher, "whereis")
-                .requires(stack -> RGValidator.CommandRuleValidator.hasPermission(() -> ServerPlusPlusServerRules.commandWhereis, stack))
+                .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandWhereis))
                 .then(
                     Commands.argument("player", EntityArgument.player())
                         .executes(WhereisCommand::execute)
@@ -26,7 +26,7 @@ public class WhereisCommand {
         );
         dispatcher.register(
             ModCommands.root(dispatcher, "vris")
-                .requires(stack -> RGValidator.CommandRuleValidator.hasPermission(() -> ServerPlusPlusServerRules.commandWhereis, stack))
+                .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandWhereis))
                 .then(
                     Commands.argument("player", EntityArgument.player())
                         .executes(WhereisCommand::execute)
