@@ -5,7 +5,14 @@ import dev.anvilcraft.rg.server.ServerPlusPlus;
 import dev.anvilcraft.rg.server.commands.BlistCommand;
 import dev.anvilcraft.rg.server.commands.HereCommand;
 import dev.anvilcraft.rg.server.commands.LocCommand;
+import dev.anvilcraft.rg.server.commands.PingCommand;
+import dev.anvilcraft.rg.server.commands.PlayerChunkLoadingCommand;
+import dev.anvilcraft.rg.server.commands.PlayerSkullCommand;
+import dev.anvilcraft.rg.server.commands.RefreshCommand;
+import dev.anvilcraft.rg.server.commands.RemoveEntityCommand;
 import dev.anvilcraft.rg.server.commands.SopCommand;
+import dev.anvilcraft.rg.server.commands.SpeedtestCommand;
+import dev.anvilcraft.rg.server.commands.SystemCommands;
 import dev.anvilcraft.rg.server.commands.TodoCommand;
 import dev.anvilcraft.rg.server.commands.WhereisCommand;
 import dev.anvilcraft.rg.server.commands.WlistCommand;
@@ -27,5 +34,12 @@ public class CommandRegisterEventListener {
         WhereisCommand.register(dispatcher);
         WlistCommand.register(dispatcher);
         BlistCommand.register(dispatcher);
+        PingCommand.register(dispatcher);
+        SystemCommands.register(dispatcher);
+        PlayerSkullCommand.register(dispatcher);
+        RemoveEntityCommand.register(dispatcher);
+        RefreshCommand.register(dispatcher);
+        SpeedtestCommand.register(dispatcher);
+        PlayerChunkLoadingCommand.register(dispatcher);
     }
 }

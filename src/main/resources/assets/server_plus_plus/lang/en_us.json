@@ -68,5 +68,31 @@
   "command_wlist.message.revoked_permission": "Revoked player %s's permission to operate the whitelist.",
 
   "command_blist.message.granted_permission": "Player %s has been granted permission to operate the banned list.",
-  "command_blist.message.revoked_permission": "Revoked player %s's permission to operate the banned list."
+  "command_blist.message.revoked_permission": "Revoked player %s's permission to operate the banned list.",
+
+  "server_plus_plus.rolling_gate.rule.command_ping": "/ping & /pings Command",
+  "server_plus_plus.rolling_gate.rule.command_ping.desc": "Show player latency and run /speedtest",
+  "server_plus_plus.rolling_gate.rule.command_get_save_size": "/getSaveSize Command",
+  "server_plus_plus.rolling_gate.rule.command_get_save_size.desc": "Asynchronously calculate current world save disk size",
+  "server_plus_plus.rolling_gate.rule.command_get_system_info": "/getSystemInfo Command",
+  "server_plus_plus.rolling_gate.rule.command_get_system_info.desc": "Display server OS, CPU cores, Java version, and JVM memory",
+  "server_plus_plus.rolling_gate.rule.command_get_held_item_i_d": "/getHeldItemID Command",
+  "server_plus_plus.rolling_gate.rule.command_get_held_item_i_d.desc": "Print held item registry ID and data components",
+  "server_plus_plus.rolling_gate.rule.command_get_player_skull": "/getPlayerSkull Command",
+  "server_plus_plus.rolling_gate.rule.command_get_player_skull.desc": "Give a player head item by player name",
+  "server_plus_plus.rolling_gate.rule.command_remove_entity": "/removeentity Command",
+  "server_plus_plus.rolling_gate.rule.command_remove_entity.desc": "Safely discard non-player entities",
+  "server_plus_plus.rolling_gate.rule.command_refresh": "/refresh Command",
+  "server_plus_plus.rolling_gate.rule.command_refresh.desc": "Force-resync nearby chunks or player inventory",
+  "server_plus_plus.rolling_gate.rule.stop_command_double_confirmation": "/stop Double Confirmation",
+  "server_plus_plus.rolling_gate.rule.stop_command_double_confirmation.desc": "Require running /stop twice within 15 seconds to stop the server",
+  "server_plus_plus.rolling_gate.rule.custom_m_o_t_d": "Custom Server MOTD",
+  "server_plus_plus.rolling_gate.rule.custom_m_o_t_d.desc": "Override server MOTD when non-empty",
+  "server_plus_plus.rolling_gate.rule.anti_cheat_disabled": "Disable Anti-Cheat Checks",
+  "server_plus_plus.rolling_gate.rule.forceload_limit": "Forceload Chunk Limit",
+  "server_plus_plus.rolling_gate.rule.creative_players_load_chunks": "Creative Players Load Chunks",
+  "server_plus_plus.rolling_gate.rule.op_player_no_cheat": "OP Player No Cheat",
+  "server_plus_plus.rolling_gate.rule.op_player_no_cheat.desc": "Block cheat commands for OP players in survival mode",
+  "server_plus_plus.rolling_gate.rule.player_chunk_load_controller": "Player Chunk Load Controller",
+  "server_plus_plus.rolling_gate.rule.player_chunk_load_controller.desc": "Enable /playerChunkLoading [true|false] command"
 }

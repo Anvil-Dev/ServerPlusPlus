@@ -68,5 +68,31 @@
   "command_wlist.message.revoked_permission": "撤销了玩家 %s 对白名单的操作权限。",
 
   "command_blist.message.granted_permission": "玩家 %s 已被授予操作封禁列表的权限。",
-  "command_blist.message.revoked_permission": "撤销了玩家 %s 对封禁列表的操作权限。"
+  "command_blist.message.revoked_permission": "撤销了玩家 %s 对封禁列表的操作权限。",
+
+  "server_plus_plus.rolling_gate.rule.command_ping": "/ping 与 /pings 命令",
+  "server_plus_plus.rolling_gate.rule.command_ping.desc": "查询玩家网络延迟及运行 /speedtest",
+  "server_plus_plus.rolling_gate.rule.command_get_save_size": "/getSaveSize 命令",
+  "server_plus_plus.rolling_gate.rule.command_get_save_size.desc": "异步统计当前世界存档磁盘占用大小",
+  "server_plus_plus.rolling_gate.rule.command_get_system_info": "/getSystemInfo 命令",
+  "server_plus_plus.rolling_gate.rule.command_get_system_info.desc": "查看服务器操作系统、CPU 核心、Java 版本与 JVM 内存",
+  "server_plus_plus.rolling_gate.rule.command_get_held_item_i_d": "/getHeldItemID 命令",
+  "server_plus_plus.rolling_gate.rule.command_get_held_item_i_d.desc": "查看主手物品注册名及数据组件",
+  "server_plus_plus.rolling_gate.rule.command_get_player_skull": "/getPlayerSkull 命令",
+  "server_plus_plus.rolling_gate.rule.command_get_player_skull.desc": "获取指定玩家头颅物品",
+  "server_plus_plus.rolling_gate.rule.command_remove_entity": "/removeentity 命令",
+  "server_plus_plus.rolling_gate.rule.command_remove_entity.desc": "安全清除非玩家实体",
+  "server_plus_plus.rolling_gate.rule.command_refresh": "/refresh 命令",
+  "server_plus_plus.rolling_gate.rule.command_refresh.desc": "强制刷新附近区块或玩家背包同步",
+  "server_plus_plus.rolling_gate.rule.stop_command_double_confirmation": "/stop 二次确认",
+  "server_plus_plus.rolling_gate.rule.stop_command_double_confirmation.desc": "要求 15 秒内执行两次 /stop 才会关闭服务器",
+  "server_plus_plus.rolling_gate.rule.custom_m_o_t_d": "自定义服务器 MOTD",
+  "server_plus_plus.rolling_gate.rule.custom_m_o_t_d.desc": "非空时覆盖服务器 MOTD",
+  "server_plus_plus.rolling_gate.rule.anti_cheat_disabled": "禁用原版防作弊检测",
+  "server_plus_plus.rolling_gate.rule.forceload_limit": "强加载区块上限",
+  "server_plus_plus.rolling_gate.rule.creative_players_load_chunks": "创造模式玩家加载区块",
+  "server_plus_plus.rolling_gate.rule.op_player_no_cheat": "OP 玩家生存防作弊",
+  "server_plus_plus.rolling_gate.rule.op_player_no_cheat.desc": "禁止 OP 玩家在生存模式下使用作弊命令",
+  "server_plus_plus.rolling_gate.rule.player_chunk_load_controller": "玩家区块加载控制器",
+  "server_plus_plus.rolling_gate.rule.player_chunk_load_controller.desc": "启用 /playerChunkLoading [true|false] 命令"
 }

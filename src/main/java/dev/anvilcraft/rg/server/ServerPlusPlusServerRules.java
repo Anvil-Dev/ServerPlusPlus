@@ -85,4 +85,88 @@ public class ServerPlusPlusServerRules {
     // 欢迎玩家
     @Rule(categories = ServerPlusPlus.MOD_ID)
     public static boolean welcomePlayer = false;
+
+    // /ping & /pings
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandPing = "true";
+
+    // /getSaveSize
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandGetSaveSize = "ops";
+
+    // /getSystemInfo
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandGetSystemInfo = "ops";
+
+    // /getHeldItemID
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandGetHeldItemID = "true";
+
+    // /getPlayerSkull
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandGetPlayerSkull = "ops";
+
+    // /removeentity
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandRemoveEntity = "ops";
+
+    // /refresh
+    @Rule(
+        allowed = {"ops", "true", "false", "1", "2", "3", "4"},
+        categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND},
+        validator = RGValidator.CommandRuleValidator.class
+    )
+    public static String commandRefresh = "true";
+
+    // /stop double confirmation
+    @Rule(categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND})
+    public static boolean stopCommandDoubleConfirmation = false;
+
+    // Custom server MOTD
+    @Rule(categories = {ServerPlusPlus.MOD_ID})
+    public static String customMOTD = "";
+
+    // Anti-cheat disabled flag
+    @Rule(categories = {ServerPlusPlus.MOD_ID})
+    public static boolean antiCheatDisabled = false;
+
+    // Forceload chunk limit
+    @Rule(categories = {ServerPlusPlus.MOD_ID}, min = "1", max = "100000")
+    public static int forceloadLimit = 256;
+
+    // Creative players load chunks
+    @Rule(categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.CREATIVE})
+    public static boolean creativePlayersLoadChunks = true;
+
+    // Prevent OP players from using cheat commands in survival
+    @Rule(categories = {ServerPlusPlus.MOD_ID})
+    public static boolean opPlayerNoCheat = false;
+
+    // Per-player chunk loading controller (/playerChunkLoading)
+    @Rule(categories = {ServerPlusPlus.MOD_ID, RollingGateCategories.COMMAND})
+    public static boolean playerChunkLoadController = false;
 }
