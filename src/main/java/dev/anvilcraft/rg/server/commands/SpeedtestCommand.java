@@ -1,7 +1,7 @@
 package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import dev.anvilcraft.rg.api.RGValidator;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
@@ -23,8 +23,8 @@ public final class SpeedtestCommand {
         dispatcher.register(ModCommands.root(dispatcher, "speedtest")
             .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandPing))
             .executes(ctx -> runTest(ctx.getSource(), 64))
-            .then(Commands.argument("sizeKB", IntegerArgumentType.integer(1, 2048))
-                .executes(ctx -> runTest(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "sizeKB")))));
+            .then(Commands.argument("sizeKB", IntegerArgument.integer(1, 2048))
+                .executes(ctx -> runTest(ctx.getSource(), IntegerArgument.getInteger(ctx, "sizeKB")))));
     }
 
     private static int runTest(CommandSourceStack src, int sizeKb) {

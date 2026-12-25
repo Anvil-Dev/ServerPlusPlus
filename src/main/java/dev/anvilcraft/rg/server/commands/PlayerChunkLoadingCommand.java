@@ -1,7 +1,7 @@
 package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
 import net.minecraft.ChatFormatting;
@@ -41,10 +41,10 @@ public final class PlayerChunkLoadingCommand {
                     .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.RED), false);
                 return enabled ? 1 : 0;
             })
-            .then(Commands.argument("enabled", BoolArgumentType.bool())
+            .then(Commands.argument("enabled", BooleanArgument.bool())
                 .executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    boolean enabled = BoolArgumentType.getBool(ctx, "enabled");
+                    boolean enabled = BooleanArgument.getBool(ctx, "enabled");
                     if (enabled) {
                         DISABLED_PLAYERS.remove(player.getUUID());
                     } else {

@@ -1,7 +1,7 @@
 package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import dev.anvilcraft.rg.api.RGValidator;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
@@ -26,10 +26,10 @@ public final class PlayerSkullCommand {
     public static void register(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(ModCommands.root(dispatcher, "getPlayerSkull")
             .requires(RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.commandGetPlayerSkull))
-            .then(Commands.argument("name", StringArgumentType.word())
+            .then(Commands.argument("name", StringArgument.word())
                 .executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    String name = StringArgumentType.getString(ctx, "name");
+                    String name = StringArgument.getString(ctx, "name");
                     ItemStack head = new ItemStack(Items.PLAYER_HEAD);
                     head.set(DataComponents.PROFILE, ResolvableProfile.createUnresolved(name));
                     if (!player.getInventory().add(head)) {
