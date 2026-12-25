@@ -33,7 +33,7 @@ public final class PlayerChunkLoadingCommand {
 
     public static void register(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(ModCommands.root(dispatcher, "playerChunkLoading")
-            .requires(src -> ServerPlusPlusServerRules.playerChunkLoadController)
+            .requires(dev.anvilcraft.rg.api.RGValidator.CommandRuleValidator.requirePermission(() -> ServerPlusPlusServerRules.playerChunkLoadController))
             .executes(ctx -> {
                 ServerPlayer player = ctx.getSource().getPlayerOrException();
                 boolean enabled = isChunkLoadingEnabled(player);
