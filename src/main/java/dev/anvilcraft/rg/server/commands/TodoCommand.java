@@ -143,7 +143,7 @@ public class TodoCommand {
         }
         final int pageSize = 8;
         int size = TODO.map.size();
-        int maxPage = size / pageSize + 1;
+        int maxPage = Math.max(1, (size + pageSize - 1) / pageSize);
         if (page > maxPage) {
             context.getSource().sendFailure(TranslationUtil.trans("command_todo.message.no_such_page", page));
             return 0;

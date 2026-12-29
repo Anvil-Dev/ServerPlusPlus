@@ -59,7 +59,7 @@ public class BlistCommand {
                             Commands.argument("targets", GameProfileArgument.gameProfile())
                                 .executes(BlistCommand::add)
                                 .then(
-                                    Commands.argument("reson", StringArgument.greedyString())
+                                    Commands.argument("reason", StringArgument.greedyString())
                                         .executes(BlistCommand::add)
                                 )
                         )
@@ -86,7 +86,7 @@ public class BlistCommand {
         int i = 0;
         Component component = null;
         try {
-            component = Component.literal(StringArgument.getString(context, "reson"));
+            component = Component.literal(StringArgument.getString(context, "reason"));
         } catch (IllegalArgumentException ignored) {
         }
         for (NameAndId gameProfile : GameProfileArgument.getGameProfiles(context, "targets")) {

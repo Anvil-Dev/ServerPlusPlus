@@ -121,7 +121,7 @@ public class LocCommand {
         }
         final int pageSize = 8;
         int size = LOC_POINT.map.size();
-        int maxPage = size / pageSize + 1;
+        int maxPage = Math.max(1, (size + pageSize - 1) / pageSize);
         if (page > maxPage) {
             context.getSource().sendFailure(TranslationUtil.trans("command_loc.message.no_such_page", page));
             return 0;

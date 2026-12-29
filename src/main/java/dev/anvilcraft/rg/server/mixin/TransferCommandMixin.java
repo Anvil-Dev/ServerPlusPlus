@@ -11,8 +11,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(TransferCommand.class)
 abstract class TransferCommandMixin {
-    private static final PermissionCheck ALLOW_ALL = new AllowAllPermissionCheck();
-
     @ModifyArg(
         method = "register",
         at = @At(
@@ -21,13 +19,13 @@ abstract class TransferCommandMixin {
         )
     )
     private static PermissionCheck registerPermission(PermissionCheck permission) {
-        return ServerPlusPlusServerRules.commandTransfer ? ALLOW_ALL : permission;
+        return new DynamicTransferPermissionCheck(permission);
     }
 
-    private static final class AllowAllPermissionCheck implements PermissionCheck {
+    private record DynamicTransferPermissionCheck(PermissionCheck fallback) implements PermissionCheck {
         @Override
         public boolean check(PermissionSet permissions) {
-            return true;
+            return ServerPlusPlusServerRules.commandTransfer || this.fallback.check(permissions);
         }
 
         @Override
