@@ -2,13 +2,13 @@ package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import dev.anvilcraft.rg.api.RGValidator;
+import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
@@ -35,7 +35,7 @@ public final class RemoveEntityCommand {
                         removed++;
                     }
                     final int count = removed;
-                    ctx.getSource().sendSuccess(() -> Component.literal("Discarded " + count + " non-player entity(ies).")
+                    ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.remove_entity.success", String.valueOf(count))
                         .withStyle(ChatFormatting.GREEN), true);
                     return count;
                 })));

@@ -2,13 +2,13 @@ package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import dev.anvilcraft.rg.api.RGValidator;
+import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 
@@ -40,11 +40,11 @@ public final class PingCommand {
                 List<ServerPlayer> players = ctx.getSource().getServer().getPlayerList().getPlayers().stream()
                     .sorted(Comparator.comparingInt(p -> p.connection.latency()))
                     .toList();
-                ctx.getSource().sendSuccess(() -> Component.literal("=== Player Pings (" + players.size() + ") ===")
+                ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.ping.list.header", String.valueOf(players.size()))
                     .withStyle(ChatFormatting.GOLD), false);
                 for (ServerPlayer p : players) {
                     int ms = p.connection.latency();
-                    ctx.getSource().sendSuccess(() -> Component.literal("  " + p.getScoreboardName() + ": " + ms + " ms")
+                    ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.ping.list.row", p.getScoreboardName(), String.valueOf(ms))
                         .withStyle(pingColor(ms)), false);
                 }
                 return players.size();
@@ -53,7 +53,7 @@ public final class PingCommand {
 
     private static int sendPing(CommandSourceStack src, ServerPlayer target) {
         int ms = target.connection.latency();
-        src.sendSuccess(() -> Component.literal(target.getScoreboardName() + "'s ping: " + ms + " ms")
+        src.sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.ping.single", target.getScoreboardName(), String.valueOf(ms))
             .withStyle(pingColor(ms)), false);
         return ms;
     }

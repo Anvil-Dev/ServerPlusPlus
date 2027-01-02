@@ -1,11 +1,11 @@
 package dev.anvilcraft.rg.server.event.listener;
 
 import dev.anvilcraft.rg.api.event.RGRuleChangeEvent;
+import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlus;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -67,7 +67,7 @@ public final class ServerAdminEventListener {
             Long prev = LAST_STOP_ATTEMPT.get(key);
             if (prev == null || (now - prev) > STOP_CONFIRM_WINDOW_MS) {
                 LAST_STOP_ATTEMPT.put(key, now);
-                source.sendSuccess(() -> Component.literal("Confirm server stop by running /stop again within 15 seconds.")
+                source.sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.stop_confirm")
                     .withStyle(ChatFormatting.YELLOW), false);
                 event.setCanceled(true);
                 return;
@@ -79,7 +79,7 @@ public final class ServerAdminEventListener {
         if (ServerPlusPlusServerRules.opPlayerNoCheat && CHEAT_COMMANDS.contains(root)) {
             ServerPlayer player = source.getPlayer();
             if (player != null && !player.isCreative() && !player.isSpectator()) {
-                source.sendFailure(Component.literal("opPlayerNoCheat is enabled: /" + root + " is blocked in survival mode."));
+                source.sendFailure(TranslationUtil.trans("server_plus_plus.commands.op_no_cheat_blocked", root));
                 event.setCanceled(true);
                 return;
             }
@@ -89,7 +89,11 @@ public final class ServerAdminEventListener {
         if ("forceload".equals(root) && parts.length >= 2 && "add".equalsIgnoreCase(parts[1])) {
             int current = source.getLevel().getForceLoadedChunks().size();
             if (current >= ServerPlusPlusServerRules.forceloadLimit) {
-                source.sendFailure(Component.literal("Forceload limit reached (" + current + "/" + ServerPlusPlusServerRules.forceloadLimit + ")."));
+                source.sendFailure(TranslationUtil.trans(
+                    "server_plus_plus.commands.forceload_limit_reached",
+                    String.valueOf(current),
+                    String.valueOf(ServerPlusPlusServerRules.forceloadLimit)
+                ));
                 event.setCanceled(true);
             }
         }

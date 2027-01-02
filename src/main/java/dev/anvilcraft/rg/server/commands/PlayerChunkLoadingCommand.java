@@ -1,12 +1,13 @@
 package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.commands.arguments.BooleanArgument;
+import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +38,8 @@ public final class PlayerChunkLoadingCommand {
             .executes(ctx -> {
                 ServerPlayer player = ctx.getSource().getPlayerOrException();
                 boolean enabled = isChunkLoadingEnabled(player);
-                ctx.getSource().sendSuccess(() -> Component.literal("Your chunk loading is currently: " + (enabled ? "ON" : "OFF"))
+                Component state = TranslationUtil.trans(enabled ? "server_plus_plus.commands.state.on" : "server_plus_plus.commands.state.off");
+                ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.chunk_loading.current", state)
                     .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.RED), false);
                 return enabled ? 1 : 0;
             })
@@ -50,7 +52,8 @@ public final class PlayerChunkLoadingCommand {
                     } else {
                         DISABLED_PLAYERS.add(player.getUUID());
                     }
-                    ctx.getSource().sendSuccess(() -> Component.literal("Set your chunk loading to: " + (enabled ? "ON" : "OFF"))
+                    Component state = TranslationUtil.trans(enabled ? "server_plus_plus.commands.state.on" : "server_plus_plus.commands.state.off");
+                    ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.chunk_loading.set", state)
                         .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.RED), false);
                     return 1;
                 })));

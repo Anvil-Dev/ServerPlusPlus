@@ -2,12 +2,12 @@ package dev.anvilcraft.rg.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import dev.anvilcraft.rg.api.RGValidator;
+import dev.anvilcraft.rg.api.server.TranslationUtil;
 import dev.anvilcraft.rg.server.ServerPlusPlusServerRules;
 import dev.anvilcraft.rg.tools.ModCommands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -26,7 +26,7 @@ public final class RefreshCommand {
                 .executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     player.inventoryMenu.sendAllDataToRemote();
-                    ctx.getSource().sendSuccess(() -> Component.literal("Refreshed player inventory.").withStyle(ChatFormatting.GREEN), false);
+                    ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.refresh.inventory").withStyle(ChatFormatting.GREEN), false);
                     return 1;
                 }))
             .then(Commands.literal("chunk")
@@ -34,7 +34,7 @@ public final class RefreshCommand {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     ServerLevel level = ctx.getSource().getLevel();
                     level.getChunkSource().chunkMap.move(player);
-                    ctx.getSource().sendSuccess(() -> Component.literal("Refreshed nearby chunks.").withStyle(ChatFormatting.AQUA), false);
+                    ctx.getSource().sendSuccess(() -> TranslationUtil.trans("server_plus_plus.commands.refresh.chunk").withStyle(ChatFormatting.AQUA), false);
                     return 1;
                 })));
     }
